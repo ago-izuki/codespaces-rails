@@ -1,0 +1,33 @@
+<div style="display:flex; gap:1rem;">
+  <div id="map" style="flex:4; height:80vh;"></div>
+  <aside style="flex:1;">
+    <h3>起点</h3>
+    <% %w[松江駅 県民会館前 松江しんじ湖温泉駅 ＪＲ出雲市駅].each do |name| %>
+      <button type="button" data-map-hub="<%= name %>"><%= name %></button>
+    <% end %>
+
+    <h3>移動手段</h3>
+    <button type="button" data-map-mode="walk">徒歩</button>
+    <button type="button" data-map-mode="bus">バス＋徒歩</button>
+    <button type="button" data-map-mode="bike">自転車</button>
+    <button type="button" data-map-mode="latest">帰りの最終</button>
+
+    <div data-map-hour-wrap>
+      <h3 data-map-hour-label>12時出発</h3>
+      <input type="range" min="0" max="8" value="2" data-map-hour>
+    </div>
+
+    <h3>表示</h3>
+    <button type="button" data-map-view="bands">等時線</button>
+    <button type="button" data-map-view="grid">格子</button>
+
+    <h3>施設カテゴリ</h3>
+    <% { medical: "医療", grocery: "スーパー", commercial: "商業施設",
+         convenience: "コンビニ", entertainment: "娯楽", food: "飲食" }.each do |id, label| %>
+      <button type="button" data-map-cat="<%= id %>"><%= label %></button>
+    <% end %>
+
+    <div data-map-counts></div>
+  </aside>
+</div>
+<script src="/map.js"></script>
